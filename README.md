@@ -1,6 +1,6 @@
 <div align="center">
-    <h1>Cosmic</h1>
-    <p>Cosmic is a web proxy with a Clean and Sleek UI and easy to use menus.</p>
+    <h1>Zentro</h1>
+    <p>Zentro is a web proxy with a Clean and Sleek UI and easy to use menus.</p>
     <h2>Credit to InterstellarNetworks for the base and inspiration</h2>
 </div>
 
@@ -27,8 +27,8 @@
 ### Server Deployment
 
 You must run these commands on your server:  
-`git clone https://github.com/UltraN0va288/Cosmic`  
-`cd Cosmic`  
+`git clone https://github.com/UltraN0va288/Zentro`  
+`cd Zentro`  
 `npm install`  
 `npm start`
 

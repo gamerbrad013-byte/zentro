@@ -1,10 +1,11 @@
+// zentro: bare endpoint points to public bare-servers — vercel cant host /o/
 self.__uv$config = {
     prefix: '/a/',
-    bare: '/o/',
+    bare: ['https://tomp.app/','https://g.holyubofficial.net/','https://holy-unblocker.titaniumnetwork.org/bare/'],
     encodeUrl:  Ultraviolet.codec.xor.encode,
     decodeUrl: Ultraviolet.codec.xor.decode,
-    handler: '/m/handler.js?v=4',
-    bundle: '/m/bundle.js?v=4',
-    config: '/m/config.js?v=4',
-    sw: '/m/sw.js?v=4',
+    handler: '/m/handler.js?v=5',
+    bundle: '/m/bundle.js?v=5',
+    config: '/m/config.js?v=5',
+    sw: '/m/sw.js?v=5',
 };

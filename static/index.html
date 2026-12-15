@@ -6,16 +6,11 @@
 <title>zentro</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a855f7'/%3E%3Ctext x='16' y='22' font-size='18' font-weight='900' fill='white' text-anchor='middle' font-family='Inter,sans-serif'%3EZ%3C/text%3E%3C/svg%3E"/>
 <script>
-/* Early-paint cloaker: runs BEFORE any paint. No face. */
 (function(){try{
   var n=localStorage.getItem('zentro_tabName');
   var i=localStorage.getItem('zentro_tabIcon');
   if(n){document.title=n;}
-  if(i){
-    var l=document.createElement('link');
-    l.rel='icon';l.href=i;
-    document.head&&document.head.appendChild(l);
-  }
+  if(i){var l=document.createElement('link');l.rel='icon';l.href=i;document.head&&document.head.appendChild(l);}
 }catch(e){}})();
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
@@ -27,9 +22,9 @@
 <nav class="rail">
   <a href="/" class="brand" title="zentro">Z</a>
   <a href="/" class="rb active" data-tip="Home"><i>⌂</i></a>
-  <a href="/games.html" class="rb" data-tip="Games"><i>▶</i></a>
+  <a href="/g" class="rb" data-tip="Games"><i>▶</i></a>
   <div class="rspacer"></div>
-  <a href="/!/settings.html" class="rb" data-tip="Settings"><i>⚙</i></a>
+  <a href="/s" class="rb" data-tip="Settings"><i>⚙</i></a>
 </nav>
 
 <main class="page">
@@ -41,22 +36,21 @@
       <button type="submit" aria-label="go"><i>→</i></button>
     </form>
     <div class="pills">
-      <a class="pill" href="/games.html"><i>▶</i>games</a>
+      <a class="pill" href="/g"><i>▶</i>games</a>
       <a class="pill" href="javascript:void(0)" onclick="openUV('https://www.youtube.com')"><i>▶</i>youtube</a>
       <a class="pill" href="javascript:void(0)" onclick="openUV('https://music.youtube.com')"><i>♪</i>music</a>
-      <a class="pill" href="/!/settings.html"><i>⚙</i>settings</a>
+      <a class="pill" href="/s"><i>⚙</i>settings</a>
     </div>
   </div>
 </main>
 
-<!-- Cosmic UV scripts (unchanged logic) -->
-<script src="/assets/uv/uv.bundle.js"></script>
-<script src="/assets/uv/uv.config.js"></script>
-<script src="/assets/scripts/register-sw.js"></script>
+<!-- Cosmic UV scripts — real paths -->
+<script src="/m/bundle.js"></script>
+<script src="/m/config.js"></script>
 <script>
 async function reg(){
   if('serviceWorker' in navigator){
-    try{await navigator.serviceWorker.register(window.__uv$config.sw||'/uv/sw.js',{scope:window.__uv$config.prefix});}catch(e){console.warn(e);}
+    try{await navigator.serviceWorker.register('/sw.js',{scope: window.__uv$config.prefix});}catch(e){console.warn('SW register failed:',e);}
   }
 }
 reg();
@@ -67,10 +61,7 @@ function uvEncode(url){
   }
   return window.__uv$config.prefix+window.__uv$config.encodeUrl(url);
 }
-function openUV(url){
-  const target = uvEncode(url);
-  location.href = target;
-}
+function openUV(url){ location.href = uvEncode(url); }
 function go(e){
   if(e) e.preventDefault();
   const v = document.getElementById('q').value.trim();
@@ -78,7 +69,7 @@ function go(e){
   openUV(v);
 }
 
-/* Smooth parallax starfield — triple-A. */
+/* Smooth parallax starfield */
 (function(){
   const c=document.getElementById('stars'); if(!c) return;
   const ctx=c.getContext('2d');
@@ -90,16 +81,7 @@ function go(e){
     stars=[];
     for(let i=0;i<n;i++){
       const layer=Math.random();
-      stars.push({
-        x:Math.random()*w, y:Math.random()*h,
-        r:(0.3+Math.random()*1.4)*dpr,
-        vx:(-0.08-Math.random()*0.18)*dpr*(layer+0.5),
-        vy:(0.03+Math.random()*0.09)*dpr*(layer+0.4),
-        tw:Math.random()*Math.PI*2,
-        twSpeed:0.005+Math.random()*0.02,
-        hue:260+Math.random()*40,
-        layer
-      });
+      stars.push({x:Math.random()*w,y:Math.random()*h,r:(0.3+Math.random()*1.4)*dpr,vx:(-0.08-Math.random()*0.18)*dpr*(layer+0.5),vy:(0.03+Math.random()*0.09)*dpr*(layer+0.4),tw:Math.random()*Math.PI*2,twSpeed:0.005+Math.random()*0.02,hue:260+Math.random()*40});
     }
   }
   function draw(){
@@ -114,8 +96,7 @@ function go(e){
       g.addColorStop(0,`hsla(${s.hue},90%,78%,${a})`);
       g.addColorStop(0.5,`hsla(${s.hue},80%,65%,${a*0.35})`);
       g.addColorStop(1,'hsla(270,80%,60%,0)');
-      ctx.fillStyle=g;
-      ctx.beginPath(); ctx.arc(s.x,s.y,glow,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(s.x,s.y,glow,0,Math.PI*2); ctx.fill();
       ctx.fillStyle=`hsla(${s.hue},100%,92%,${Math.min(a*1.4,1)})`;
       ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill();
     }
@@ -125,7 +106,6 @@ function go(e){
   resize(); draw();
 })();
 
-/* Panic key */
 addEventListener('keydown',e=>{
   if(e.ctrlKey&&e.shiftKey&&(e.key==='X'||e.key==='x')){
     try{const u=localStorage.getItem('zentro_panic')||'https://canvas.instructure.com';location.href=u;}catch(_){}

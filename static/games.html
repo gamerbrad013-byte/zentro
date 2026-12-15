@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="referrer" content="no-referrer" />
 <link rel="shortcut icon" id="tab-favicon" href="favicon.png" />
-<title id="tab-title">games — zentro</title>
+<title id="tab-title">Games — Zentro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/styles/zentro-main.css?v=2" />
+<link rel="stylesheet" href="/assets/styles/zentro-main.css?v=4" />
 <script src="https://kit.fontawesome.com/1237c86ba0.js" crossorigin="anonymous"></script>
 <script src="./m/bundle.js?v=6"></script>
 <script src="./m/config.js?v=6"></script>
@@ -40,61 +40,83 @@
     <div class="ggrid" id="grid"></div>
   </main>
 
-  <!-- embedded game player -->
-  <div class="gmodal" id="modal" onclick="if(event.target===this)closeGame()">
-    <div class="gmwrap">
-      <div class="gmhead">
-        <h3 id="mtitle">Game</h3>
-        <button class="gmbtn" onclick="fs()" title="Fullscreen"><i class="fa-solid fa-expand"></i></button>
-        <button class="gmbtn" onclick="closeGame()" title="Close"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <iframe class="gmframe" id="mframe" src="" allow="autoplay; fullscreen; gamepad"></iframe>
-    </div>
-  </div>
-
   <script src="/assets/scripts/index.js?v=14"></script>
   <script>
-    // curated embeddable games (direct iframes work; otherwise falls back to proxy)
+    // every game routes through the UV proxy — handles sites that block iframes
     const GAMES = [
-      {n:'2048', i:'🔢', cat:'classic', url:'https://play2048.co/', embed:true},
-      {n:'Cookie Clicker', i:'🍪', cat:'idle', url:'https://orteil.dashnet.org/cookieclicker/', embed:true},
-      {n:'Hex GL', i:'🏎️', cat:'action', url:'https://hexgl.bkcore.com/play/', embed:true},
-      {n:'Agar.io', i:'🦠', cat:'io', url:'https://agar.io/', embed:false},
-      {n:'Slither.io', i:'🐍', cat:'io', url:'https://slither.io/', embed:false},
-      {n:'Krunker', i:'🔫', cat:'action', url:'https://krunker.io/', embed:false},
-      {n:'Chess', i:'♟️', cat:'classic', url:'https://www.chess.com/play/online', embed:false},
-      {n:'Tetris', i:'🟦', cat:'classic', url:'https://tetris.com/play-tetris', embed:false},
-      {n:'Wordle', i:'🔤', cat:'puzzle', url:'https://www.nytimes.com/games/wordle/index.html', embed:false},
-      {n:'Snake', i:'🟩', cat:'classic', url:'https://www.google.com/fbx?fbx=snake_arcade', embed:false},
-      {n:'Minesweeper', i:'💣', cat:'puzzle', url:'https://minesweeper.online/', embed:true},
-      {n:'Sudoku', i:'🧩', cat:'puzzle', url:'https://sudoku.com/', embed:false},
-      {n:'Solitaire', i:'🃏', cat:'classic', url:'https://www.solitr.com/', embed:true},
-      {n:'Pac-Man', i:'👻', cat:'classic', url:'https://www.google.com/logos/2010/pacman10-i.html', embed:false},
-      {n:'GeoGuessr', i:'🗺️', cat:'puzzle', url:'https://www.geoguessr.com/', embed:false},
-      {n:'Typeracer', i:'⌨️', cat:'skill', url:'https://play.typeracer.com/', embed:false},
-      {n:'Drift Hunters', i:'🏁', cat:'action', url:'https://drifthunters.co/', embed:true},
-      {n:'Slope', i:'⛸️', cat:'action', url:'https://slopegame.org/', embed:true},
-      {n:'Basketball Stars', i:'🏀', cat:'sports', url:'https://basketballstars.io/', embed:true},
-      {n:'Soccer Stars', i:'⚽', cat:'sports', url:'https://soccerstarsonline.io/', embed:true},
-      {n:'Paper.io 2', i:'📄', cat:'io', url:'https://paperio2.online/', embed:true},
-      {n:'Diep.io', i:'🚗', cat:'io', url:'https://diep.io/', embed:false},
-      {n:'Shell Shockers', i:'🥚', cat:'action', url:'https://shellshock.io/', embed:false},
-      {n:'1v1.lol', i:'🎯', cat:'action', url:'https://1v1.lol/', embed:false},
-      {n:'Bitlife', i:'👤', cat:'idle', url:'https://bitlife.com/', embed:false},
-      {n:'OvO', i:'🏃', cat:'action', url:'https://ovo-game.com/', embed:true},
-      {n:'Baldi\'s Basics', i:'📏', cat:'retro', url:'https://html-classic.itch.zone/html/1182523/index.html', embed:true},
-      {n:'Flappy Bird', i:'🐦', cat:'retro', url:'https://flappybird.io/', embed:true},
-      {n:'Doodle Jump', i:'🦘', cat:'retro', url:'https://doodlejump.com/', embed:true},
-      {n:'Tanuki Sunset', i:'🌅', cat:'action', url:'https://html-classic.itch.zone/html/3086203/index.html', embed:true},
+      {n:'Plants vs Zombies 2', i:'🧟', cat:'strategy', url:'https://www.crazygames.com/embed/plants-vs-zombies-online'},
+      {n:'Brain Test 2', i:'🧠', cat:'puzzle', url:'https://www.crazygames.com/embed/brain-test-tricky-stories'},
+      {n:'Geometry Dash SubZero', i:'🔷', cat:'action', url:'https://scratch.mit.edu/projects/395828011/embed'},
+      {n:'Totally Accurate Battle Sim', i:'⚔️', cat:'simulator', url:'https://www.crazygames.com/embed/totally-accurate-battle-simulator'},
+      {n:'Slice Master', i:'🔪', cat:'action', url:'https://poki.com/en/g/slice-master'},
+      {n:'Aquapark.io', i:'🌊', cat:'multiplayer', url:'https://www.crazygames.com/embed/aquapark-io'},
+      {n:'Baseball Bros', i:'⚾', cat:'sports', url:'https://www.crazygames.com/embed/baseball-bros'},
+      {n:'Kick the Buddy', i:'🥊', cat:'action', url:'https://www.crazygames.com/embed/kick-the-buddy'},
+      {n:'City Smash', i:'💥', cat:'simulator', url:'https://www.crazygames.com/embed/city-smash'},
+      {n:'OvO Dimensions', i:'🏃', cat:'action', url:'https://www.crazygames.com/embed/ovo-dimensions'},
+      {n:'SchoolBoy Runaway', i:'🏫', cat:'adventure', url:'https://www.crazygames.com/embed/schoolboy-runaway'},
+      {n:'Grand Theft Auto V', i:'🚗', cat:'action', url:'https://now.gg/apps/rockstar-games/5027/grand-theft-auto-v.html'},
+      {n:'Geometry Dash', i:'🔺', cat:'action', url:'https://scratch.mit.edu/projects/105500895/embed'},
+      {n:'OvO', i:'⚫', cat:'action', url:'https://www.crazygames.com/embed/ovo'},
+      {n:'Slope', i:'⛸️', cat:'action', url:'https://www.crazygames.com/embed/slope'},
+      {n:'Drift Hunters', i:'🏁', cat:'racing', url:'https://www.crazygames.com/embed/drift-hunters'},
+      {n:'Madalin Stunt Cars 3', i:'🏎️', cat:'racing', url:'https://www.crazygames.com/embed/madalin-stunt-cars-3'},
+      {n:'Highway Traffic', i:'🛣️', cat:'racing', url:'https://www.crazygames.com/embed/highway-traffic'},
+      {n:'Shell Shockers', i:'🥚', cat:'shooting', url:'https://shellshock.io/'},
+      {n:'Krunker.io', i:'🔫', cat:'shooting', url:'https://krunker.io/'},
+      {n:'1v1.LOL', i:'🎯', cat:'shooting', url:'https://1v1.lol/'},
+      {n:'Bullet Force', i:'💣', cat:'shooting', url:'https://www.crazygames.com/embed/bullet-force-multiplayer'},
+      {n:'Agar.io', i:'🦠', cat:'multiplayer', url:'https://agar.io/'},
+      {n:'Slither.io', i:'🐍', cat:'multiplayer', url:'https://slither.io/'},
+      {n:'Paper.io 2', i:'📄', cat:'multiplayer', url:'https://www.crazygames.com/embed/paper-io-2'},
+      {n:'Diep.io', i:'🚜', cat:'multiplayer', url:'https://diep.io/'},
+      {n:'Hole.io', i:'⚫', cat:'multiplayer', url:'https://www.crazygames.com/embed/hole-io'},
+      {n:'Basketball Stars', i:'🏀', cat:'sports', url:'https://www.crazygames.com/embed/basketball-stars'},
+      {n:'Soccer Stars', i:'⚽', cat:'sports', url:'https://www.crazygames.com/embed/soccer-stars-multiplayer'},
+      {n:'Tennis Masters', i:'🎾', cat:'sports', url:'https://www.crazygames.com/embed/tennis-masters'},
+      {n:'8 Ball Pool', i:'🎱', cat:'sports', url:'https://www.crazygames.com/embed/8-ball-pool-classic'},
+      {n:'2048', i:'🔢', cat:'puzzle', url:'https://play2048.co/'},
+      {n:'Tetris', i:'🟦', cat:'puzzle', url:'https://tetris.com/play-tetris'},
+      {n:'Sudoku', i:'🧩', cat:'puzzle', url:'https://sudoku.com/'},
+      {n:'Wordle', i:'🔤', cat:'puzzle', url:'https://www.nytimes.com/games/wordle/index.html'},
+      {n:'Minesweeper', i:'💣', cat:'puzzle', url:'https://minesweeper.online/'},
+      {n:'Cut the Rope', i:'✂️', cat:'puzzle', url:'https://www.crazygames.com/embed/cut-the-rope'},
+      {n:'Cookie Clicker', i:'🍪', cat:'idle', url:'https://orteil.dashnet.org/cookieclicker/'},
+      {n:'Bitlife', i:'👤', cat:'idle', url:'https://bitlife.com/'},
+      {n:'Idle Breakout', i:'🧱', cat:'idle', url:'https://www.crazygames.com/embed/idle-breakout'},
+      {n:'Learn to Fly 3', i:'🐧', cat:'idle', url:'https://www.crazygames.com/embed/learn-to-fly-3'},
+      {n:'Clicker Heroes', i:'⚔️', cat:'idle', url:'https://www.crazygames.com/embed/clicker-heroes'},
+      {n:'Granny', i:'👵', cat:'horror', url:'https://www.crazygames.com/embed/granny'},
+      {n:'Poppy Playtime', i:'🧸', cat:'horror', url:'https://www.crazygames.com/embed/poppy-playtime'},
+      {n:'Five Nights at Freddy\'s', i:'🐻', cat:'horror', url:'https://www.crazygames.com/embed/five-nights-at-freddys'},
+      {n:'Dark Deception', i:'👻', cat:'horror', url:'https://www.crazygames.com/embed/dark-deception'},
+      {n:'Flappy Bird', i:'🐦', cat:'arcade', url:'https://flappybird.io/'},
+      {n:'Doodle Jump', i:'🦘', cat:'arcade', url:'https://doodlejump.com/'},
+      {n:'Pac-Man', i:'👻', cat:'arcade', url:'https://www.google.com/logos/2010/pacman10-i.html'},
+      {n:'Snake', i:'🟩', cat:'arcade', url:'https://www.google.com/fbx?fbx=snake_arcade'},
+      {n:'Subway Surfers', i:'🚇', cat:'arcade', url:'https://www.crazygames.com/embed/subway-surfers'},
+      {n:'Temple Run 2', i:'🏃', cat:'arcade', url:'https://www.crazygames.com/embed/temple-run-2'},
+      {n:'Among Us', i:'👽', cat:'mystery', url:'https://www.crazygames.com/embed/among-us-online-free'},
+      {n:'Murder Mystery', i:'🔍', cat:'mystery', url:'https://www.crazygames.com/embed/murder'},
+      {n:'Age of War', i:'⚔️', cat:'strategy', url:'https://www.crazygames.com/embed/age-of-war'},
+      {n:'Bloons TD 4', i:'🎈', cat:'strategy', url:'https://www.crazygames.com/embed/bloons-tower-defense-4'},
+      {n:'Clash Royale', i:'👑', cat:'strategy', url:'https://www.crazygames.com/embed/clash-royale-online'},
+      {n:'Minecraft Classic', i:'⛏️', cat:'adventure', url:'https://classic.minecraft.net/'},
+      {n:'Zombs Royale', i:'🧟', cat:'adventure', url:'https://zombsroyale.io/'},
+      {n:'Fireboy & Watergirl', i:'🔥', cat:'adventure', url:'https://www.crazygames.com/embed/fireboy-and-watergirl-the-forest-temple'},
+      {n:'Chess.com', i:'♟️', cat:'simulator', url:'https://www.chess.com/play/online'},
+      {n:'Solitaire', i:'🃏', cat:'simulator', url:'https://www.solitr.com/'},
+      {n:'Goat Simulator', i:'🐐', cat:'simulator', url:'https://www.crazygames.com/embed/goat-simulator'},
     ];
 
-    const CATS = ['all','action','classic','io','puzzle','sports','idle','retro','skill'];
+    const CATS = ['all','action','adventure','arcade','horror','idle','multiplayer','mystery','puzzle','racing','shooting','simulator','sports','strategy'];
     let activeCat = 'all';
 
     function renderCats(){
-      document.getElementById('cats').innerHTML = CATS.map(c =>
-        `<button class="cat${c===activeCat?' active':''}" onclick="setCat('${c}')">${c}</button>`
-      ).join('');
+      document.getElementById('cats').innerHTML = CATS.map(c => {
+        const count = c==='all' ? GAMES.length : GAMES.filter(g => g.cat===c).length;
+        return `<button class="cat${c===activeCat?' active':''}" onclick="setCat('${c}')">${c} <span style="opacity:0.5;font-weight:400;margin-left:4px">${count}</span></button>`;
+      }).join('');
     }
     function setCat(c){ activeCat = c; renderCats(); renderGrid(); }
 
@@ -104,53 +126,54 @@
         (activeCat==='all' || g.cat===activeCat) &&
         (!q || g.n.toLowerCase().includes(q))
       );
-      document.getElementById('grid').innerHTML = list.map((g, i) => `
-        <a class="gcard" onclick="playGame(${GAMES.indexOf(g)})">
+      if(!list.length){
+        document.getElementById('grid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--mute)">No games match.</div>`;
+        return;
+      }
+      document.getElementById('grid').innerHTML = list.map(g => {
+        const idx = GAMES.indexOf(g);
+        return `<a class="gcard" onclick="playGame(${idx})">
           <div class="gicon">${g.i}</div>
           <div class="gname">${g.n}</div>
-        </a>
-      `).join('');
+          <div class="gcat">${g.cat}</div>
+        </a>`;
+      }).join('');
     }
     function filter(){ renderGrid(); }
 
+    // every game routes through cosmic's UV proxy
     function playGame(idx){
       const g = GAMES[idx];
-      document.getElementById('mtitle').textContent = g.n;
-      if(g.embed){
-        // try to embed directly
-        document.getElementById('mframe').src = g.url;
-        document.getElementById('modal').classList.add('open');
+      if(typeof go === 'function'){
+        go(g.url);
+      } else if(typeof __uv$config !== 'undefined' && __uv$config.encodeUrl){
+        window.location.href = '/a/' + __uv$config.encodeUrl(g.url);
       } else {
-        // open through the UV proxy — sites that block iframes need this
-        if(typeof go === 'function'){ go(g.url); }
-        else { window.open(g.url, '_blank'); }
+        window.open(g.url, '_blank');
       }
     }
-    function closeGame(){
-      document.getElementById('modal').classList.remove('open');
-      document.getElementById('mframe').src = '';
-    }
-    function fs(){
-      const el = document.getElementById('mframe');
-      if(el.requestFullscreen) el.requestFullscreen();
-      else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-    }
+
+    // cloaker — apply on load
+    (function(){
+      const savedName = localStorage.getItem('name');
+      const savedIcon = localStorage.getItem('icon');
+      if(savedName){
+        document.title = savedName;
+        const t = document.getElementById('tab-title');
+        if(t) t.textContent = savedName;
+      }
+      if(savedIcon){
+        const f = document.getElementById('tab-favicon');
+        if(f) f.href = savedIcon;
+      }
+    })();
 
     document.addEventListener('keydown', e => {
-      if(e.key === 'Escape') closeGame();
       if(e.ctrlKey && e.shiftKey && e.key === 'X'){
         const pLink = localStorage.getItem(encodeURI('pLink')) || 'https://canvas.instructure.com/';
         window.location.replace(pLink);
       }
     });
-
-    // cloaker
-    (function(){
-      const savedName = localStorage.getItem('name');
-      const savedIcon = localStorage.getItem('icon');
-      if(savedName) document.getElementById('tab-title').textContent = savedName;
-      if(savedIcon) document.getElementById('tab-favicon').href = savedIcon;
-    })();
 
     renderCats(); renderGrid();
 

@@ -1,332 +1,182 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
-  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <link rel="shortcut icon" id="tab-favicon" href="favicon.png" />
-  <title id="tab-title">Home</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="/assets/styles/main.css?v=8" />
-  <link rel="stylesheet" href="/assets/styles/themes/default.css?v=5" />
-  <script src="/assets/scripts/index.js?v=14"></script>
-  <script src="/assets/scripts/g.js?v=70"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="referrer" content="no-referrer" />
+<link rel="shortcut icon" id="tab-favicon" href="favicon.png" />
+<title id="tab-title">games — zentro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles/zentro-main.css?v=2" />
+<script src="https://kit.fontawesome.com/1237c86ba0.js" crossorigin="anonymous"></script>
+<script src="./m/bundle.js?v=6"></script>
+<script src="./m/config.js?v=6"></script>
 </head>
-
 <body>
-  <div class="fixed-nav-bar"></div>
-  <div class="input-container">
-    <input type="text" id="searchbarbottom" onkeyup="search_bar()" placeholder="Search" />
-    <select id="category" name="category" onchange="show_category()">
-      <option value="all">All</option>
-      <option value="android">Android Emulator</option>
-      <option value="2P">Multiplayer</option>
-      <option value="sports">Sports</option>
-      <option value="flash">Flash</option>
-      <option value="emu">Emulator</option>
-      <option value="local">Local</option>
-    </select>
-  </div>
-  <div class="pinned-apps"></div>
-  <div class="container-apps"></div>
-  <script src="./m/bundle.js?v=6"></script>
-  <script src="./m/config.js?v=6"></script>
-  <script src="https://kit.fontawesome.com/1237c86ba0.js" crossorigin="anonymous"></script>
-  <script src="/assets/scripts/main.js?v=31"></script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WKJQ5QHQTJ"></script>
-  <!-- DO NOT REMOVE-->
-  <script>
-    window.dataLayer = window.dataLayer || []
+  <canvas id="stars"></canvas>
+  <nav class="rail">
+    <div class="brand">z</div>
+    <a class="rb" href="/" data-tip="Home"><i class="fa-solid fa-house"></i></a>
+    <a class="rb active" href="/./g" data-tip="Games"><i class="fa-solid fa-gamepad"></i></a>
+    <a class="rb" href="/./ap" data-tip="Apps"><i class="fa-solid fa-table-cells"></i></a>
+    <a class="rb" href="/./t" data-tip="Tabs"><i class="fa-solid fa-window-restore"></i></a>
+    <a class="rb" href="/./emu" data-tip="Emulator"><i class="fa-solid fa-laptop"></i></a>
+    <div class="rspacer"></div>
+    <a class="rb" href="/./s" data-tip="Settings"><i class="fa-solid fa-gear"></i></a>
+  </nav>
 
-    function gtag() {
-      dataLayer.push(arguments)
-    }
-    gtag('js', new Date())
-    gtag('config', 'G-WKJQ5QHQTJ')
-  </script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      // Ads
-      if (localStorage.getItem('ad') === null || localStorage.getItem('ad') === 'default') {
-        localStorage.setItem('ad', 'on')
-      }
-      var advDiv = document.getElementById('adv')
-      if (advDiv && localStorage.getItem('ad') === 'default') {
-        var script = document.createElement('script')
-        script.type = 'text/javascript'
-        script.src = '//oysterscoldtiny.com/1c/c3/8a/1cc38a6899fdf8ba4dfe779bcc54627b.js'
-        advDiv.appendChild(script)
-        console.log('Script inserted inside the adv div.')
-      } else if (advDiv && localStorage.getItem('ad') === 'off') {
-        advDiv.remove()
-        console.log('The adv div has been removed.')
-      }
-    })
-    window.localStorage.setItem('v4Particles', 'true')
-    // Nav
-    var nav = document.querySelector('.fixed-nav-bar')
-    if (nav) {
-      var html = `
-    <div class="fixed-nav-bar-container">
-      <a class="icon" href="/./">Zentro</a>
+  <main class="gpage">
+    <div class="phead">
+      <h1>Games</h1>
+      <div class="gsearch">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="q" placeholder="search games..." oninput="filter()" />
+      </div>
     </div>
-    <div class="fixed-nav-bar-right">
-      <a class="navbar-link" href="/./g"><i class="fa-solid fa-gamepad navbar-icon"></i><xn>Ga</xn><xn>mes</xn></a>
-      <a class="navbar-link" href="/./ap"><i class="fa-solid fa-phone navbar-icon"></i><xn>Ap</xn><xn>ps</xn></a>
-      <a class="navbar-link" href="/./t"><i class="fa-solid fa-laptop navbar-icon"></i><xn>Ta</xn><xn>bs</xn></a>
-      <a class="navbar-link" href="/./s"><i class="fa-solid fa-gear navbar-icon settings-icon"></i><xn>Set</xn><xn>tings</xn></a>
-    </div>`
-      nav.innerHTML = html
-    }
-    // Themes
-    var themeid = localStorage.getItem('theme')
-    themeEle = document.createElement('link')
-    themeEle.rel = 'stylesheet'
-    if (themeid == 'catppuccinMocha') {
-      themeEle.href = '/assets/styles/themes/catppuccin/mocha.css?v=1'
-    }
-    if (themeid == 'catppuccinMacchiato') {
-      themeEle.href = '/assets/styles/themes/catppuccin/macchiato.css?v=1'
-    }
-    if (themeid == 'catppuccinFrappe') {
-      themeEle.href = '/assets/styles/themes/catppuccin/frappe.css?v=1'
-    }
-    if (themeid == 'catppuccinLatte') {
-      themeEle.href = '/assets/styles/themes/catppuccin/latte.css?v=1'
-    }
-    document.body.appendChild(themeEle)
-    // Tab Cloaker
-    document.addEventListener('DOMContentLoaded', function(event) {
-      const icon = document.getElementById('tab-favicon')
-      const name = document.getElementById('tab-title')
-      const selectedValue = localStorage.getItem('selectedOption')
 
-      function setCloak(nameValue, iconUrl) {
-        // Check for custom values in local storage
-        const customName = localStorage.getItem('CustomName')
-        const customIcon = localStorage.getItem('CustomIcon')
-        // If custom values exist, use them. Otherwise, use the provided values.
-        if (customName) {
-          nameValue = customName
-        }
-        if (customIcon) {
-          iconUrl = customIcon
-        }
-        if (iconUrl) {
-          icon.setAttribute('href', iconUrl)
-          localStorage.setItem('icon', iconUrl)
-        }
-        if (nameValue) {
-          name.textContent = nameValue
-          localStorage.setItem('name', nameValue)
-        }
+    <div class="cats" id="cats"></div>
+    <div class="ggrid" id="grid"></div>
+  </main>
+
+  <!-- embedded game player -->
+  <div class="gmodal" id="modal" onclick="if(event.target===this)closeGame()">
+    <div class="gmwrap">
+      <div class="gmhead">
+        <h3 id="mtitle">Game</h3>
+        <button class="gmbtn" onclick="fs()" title="Fullscreen"><i class="fa-solid fa-expand"></i></button>
+        <button class="gmbtn" onclick="closeGame()" title="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <iframe class="gmframe" id="mframe" src="" allow="autoplay; fullscreen; gamepad"></iframe>
+    </div>
+  </div>
+
+  <script src="/assets/scripts/index.js?v=14"></script>
+  <script>
+    // curated embeddable games (direct iframes work; otherwise falls back to proxy)
+    const GAMES = [
+      {n:'2048', i:'🔢', cat:'classic', url:'https://play2048.co/', embed:true},
+      {n:'Cookie Clicker', i:'🍪', cat:'idle', url:'https://orteil.dashnet.org/cookieclicker/', embed:true},
+      {n:'Hex GL', i:'🏎️', cat:'action', url:'https://hexgl.bkcore.com/play/', embed:true},
+      {n:'Agar.io', i:'🦠', cat:'io', url:'https://agar.io/', embed:false},
+      {n:'Slither.io', i:'🐍', cat:'io', url:'https://slither.io/', embed:false},
+      {n:'Krunker', i:'🔫', cat:'action', url:'https://krunker.io/', embed:false},
+      {n:'Chess', i:'♟️', cat:'classic', url:'https://www.chess.com/play/online', embed:false},
+      {n:'Tetris', i:'🟦', cat:'classic', url:'https://tetris.com/play-tetris', embed:false},
+      {n:'Wordle', i:'🔤', cat:'puzzle', url:'https://www.nytimes.com/games/wordle/index.html', embed:false},
+      {n:'Snake', i:'🟩', cat:'classic', url:'https://www.google.com/fbx?fbx=snake_arcade', embed:false},
+      {n:'Minesweeper', i:'💣', cat:'puzzle', url:'https://minesweeper.online/', embed:true},
+      {n:'Sudoku', i:'🧩', cat:'puzzle', url:'https://sudoku.com/', embed:false},
+      {n:'Solitaire', i:'🃏', cat:'classic', url:'https://www.solitr.com/', embed:true},
+      {n:'Pac-Man', i:'👻', cat:'classic', url:'https://www.google.com/logos/2010/pacman10-i.html', embed:false},
+      {n:'GeoGuessr', i:'🗺️', cat:'puzzle', url:'https://www.geoguessr.com/', embed:false},
+      {n:'Typeracer', i:'⌨️', cat:'skill', url:'https://play.typeracer.com/', embed:false},
+      {n:'Drift Hunters', i:'🏁', cat:'action', url:'https://drifthunters.co/', embed:true},
+      {n:'Slope', i:'⛸️', cat:'action', url:'https://slopegame.org/', embed:true},
+      {n:'Basketball Stars', i:'🏀', cat:'sports', url:'https://basketballstars.io/', embed:true},
+      {n:'Soccer Stars', i:'⚽', cat:'sports', url:'https://soccerstarsonline.io/', embed:true},
+      {n:'Paper.io 2', i:'📄', cat:'io', url:'https://paperio2.online/', embed:true},
+      {n:'Diep.io', i:'🚗', cat:'io', url:'https://diep.io/', embed:false},
+      {n:'Shell Shockers', i:'🥚', cat:'action', url:'https://shellshock.io/', embed:false},
+      {n:'1v1.lol', i:'🎯', cat:'action', url:'https://1v1.lol/', embed:false},
+      {n:'Bitlife', i:'👤', cat:'idle', url:'https://bitlife.com/', embed:false},
+      {n:'OvO', i:'🏃', cat:'action', url:'https://ovo-game.com/', embed:true},
+      {n:'Baldi\'s Basics', i:'📏', cat:'retro', url:'https://html-classic.itch.zone/html/1182523/index.html', embed:true},
+      {n:'Flappy Bird', i:'🐦', cat:'retro', url:'https://flappybird.io/', embed:true},
+      {n:'Doodle Jump', i:'🦘', cat:'retro', url:'https://doodlejump.com/', embed:true},
+      {n:'Tanuki Sunset', i:'🌅', cat:'action', url:'https://html-classic.itch.zone/html/3086203/index.html', embed:true},
+    ];
+
+    const CATS = ['all','action','classic','io','puzzle','sports','idle','retro','skill'];
+    let activeCat = 'all';
+
+    function renderCats(){
+      document.getElementById('cats').innerHTML = CATS.map(c =>
+        `<button class="cat${c===activeCat?' active':''}" onclick="setCat('${c}')">${c}</button>`
+      ).join('');
+    }
+    function setCat(c){ activeCat = c; renderCats(); renderGrid(); }
+
+    function renderGrid(){
+      const q = (document.getElementById('q').value||'').toLowerCase().trim();
+      const list = GAMES.filter(g =>
+        (activeCat==='all' || g.cat===activeCat) &&
+        (!q || g.n.toLowerCase().includes(q))
+      );
+      document.getElementById('grid').innerHTML = list.map((g, i) => `
+        <a class="gcard" onclick="playGame(${GAMES.indexOf(g)})">
+          <div class="gicon">${g.i}</div>
+          <div class="gname">${g.n}</div>
+        </a>
+      `).join('');
+    }
+    function filter(){ renderGrid(); }
+
+    function playGame(idx){
+      const g = GAMES[idx];
+      document.getElementById('mtitle').textContent = g.n;
+      if(g.embed){
+        // try to embed directly
+        document.getElementById('mframe').src = g.url;
+        document.getElementById('modal').classList.add('open');
+      } else {
+        // open through the UV proxy — sites that block iframes need this
+        if(typeof go === 'function'){ go(g.url); }
+        else { window.open(g.url, '_blank'); }
       }
-      const options = {
-        Google: {
-          name: 'Google',
-          icon: '/assets/media/favicon/google.png'
-        },
-        Drive: {
-          name: 'My Drive - Google Drive',
-          icon: '/assets/media/favicon/drive.png'
-        },
-        Classroom: {
-          name: 'Home',
-          icon: '/assets/media/favicon/classroom.png'
-        },
-        Schoology: {
-          name: 'Home | Schoology',
-          icon: '/assets/media/favicon/schoology.png'
-        },
-        Gmail: {
-          name: 'Gmail',
-          icon: '/assets/media/favicon/gmail.png'
-        },
-        Clever: {
-          name: 'Clever | Portal',
-          icon: '/assets/media/favicon/clever.png'
-        },
-        Khan: {
-          name: 'Dashboard | Khan Academy',
-          icon: '/assets/media/favicon/khan.png'
-        },
-        Campus: {
-          name: 'Infinite Campus',
-          icon: '/assets/media/favicon/campus.png'
-        },
-        IXL: {
-          name: 'IXL | Dashboard',
-          icon: '/assets/media/favicon/ixl.png'
-        },
-        Canvas: {
-          name: 'Dashboard',
-          icon: '/assets/media/favicon/canvas.png'
-        },
-        LinkIt: {
-          name: 'Test Taker',
-          icon: '/assets/media/favicon/linkit.ico'
-        },
-        Edpuzzle: {
-          name: 'Edpuzzle',
-          icon: '/assets/media/favicon/edpuzzle.png'
-        },
-        'i-Ready Math': {
-          name: 'Math To Do, i-Ready',
-          icon: '/assets/media/favicon/i-ready.ico'
-        },
-        'i-Ready Reading': {
-          name: 'Reading To Do, i-Ready',
-          icon: '/assets/media/favicon/i-ready.ico'
-        },
-        'ClassLink Login': {
-          name: 'Login',
-          icon: '/assets/media/favicon/classlink-login.png'
-        },
-        'Google Meet': {
-          name: 'Google Meet',
-          icon: '/assets/media/favicon/google-meet.png'
-        },
-        'Google Docs': {
-          name: 'Google Docs',
-          icon: '/assets/media/favicon/google-docs.ico'
-        },
-        'Google Slides': {
-          name: 'Google Slides',
-          icon: '/assets/media/favicon/google-slides.ico'
-        },
-        Wikipedia: {
-          name: 'Wikipedia',
-          icon: '/assets/media/favicon/wikipedia.png'
-        },
-        Britannica: {
-          name: 'Encyclopedia Britannica | Britannica',
-          icon: '/assets/media/favicon/britannica.png'
-        },
-        Ducksters: {
-          name: 'Ducksters',
-          icon: '/assets/media/favicon/ducksters.png'
-        },
-        Minga: {
-          name: 'Minga â Creating Amazing Schools',
-          icon: '/assets/media/favicon/minga.png'
-        },
-        'i-Ready Learning Games': {
-          name: 'Learning Games, i-Ready',
-          icon: '/assets/media/favicon/i-ready.ico'
-        },
-        'NoRedInk Home': {
-          name: 'Student Home | NoRedInk',
-          icon: '/assets/media/favicon/noredink.webp'
-        },
-        'Newsela Binder': {
-          name: 'Newsela | Binder',
-          icon: '/assets/media/favicon/newsela.png'
-        },
-        'Newsela Assignments': {
-          name: 'Newsela | Assignments',
-          icon: '/assets/media/favicon/newsela.png'
-        },
-        'Newsela Home': {
-          name: 'Newsela | Instructional Content Platform',
-          icon: '/assets/media/favicon/newsela.png'
-        },
-        'PowerSchool Sign In': {
-          name: 'Student and Parent Sign In',
-          icon: '/assets/media/favicon/powerschool.png'
-        },
-        'PowerSchool Grades and Attendance': {
-          name: 'Grades and Attendance',
-          icon: '/assets/media/favicon/powerschool.png',
-        },
-        'PowerSchool Teacher Comments': {
-          name: 'Teacher Comments',
-          icon: '/assets/media/favicon/powerschool.png'
-        },
-        'PowerSchool Standards Grades': {
-          name: 'Standards Grades',
-          icon: '/assets/media/favicon/powerschool.png'
-        },
-        'PowerSchool Attendance': {
-          name: 'Attendance',
-          icon: '/assets/media/favicon/powerschool.png'
-        },
-        Nearpod: {
-          name: 'Nearpod',
-          icon: '/assets/media/favicon/nearpod.png'
-        },
-        StudentVUE: {
-          name: 'StudentVUE',
-          icon: '/assets/media/favicon/studentvue.ico'
-        },
-        'Quizlet Home': {
-          name: 'Flashcards, learning tools and textbook solutions | Quizlet',
-          icon: '/assets/media/favicon/quizlet.webp',
-        },
-        'Google Forms Locked Mode': {
-          name: 'Start your quiz',
-          icon: '/assets/media/favicon/googleforms.png'
-        },
-        DeltaMath: {
-          name: 'DeltaMath',
-          icon: '/assets/media/favicon/deltamath.png'
-        },
-        Kami: {
-          name: 'Kami',
-          icon: '/assets/media/favicon/kami.png'
-        },
-        'GoGuardian Admin Restricted': {
-          name: 'Restricted',
-          icon: '/assets/media/favicon/goguardian-lock.png'
-        },
-        'GoGuardian Teacher Block': {
-          name: 'Uh oh!',
-          icon: '/assets/media/favicon/goguardian.png'
-        },
-        'World History Encyclopedia': {
-          name: 'World History Encyclopedia',
-          icon: '/assets/media/favicon/worldhistoryencyclopedia.png',
-        },
-        'Big Ideas Math Assignment Player': {
-          name: 'Assignment Player',
-          icon: '/assets/media/favicon/bim.ico'
-        },
-        'Big Ideas Math': {
-          name: 'Big Ideas Math',
-          icon: '/assets/media/favicon/bim.ico'
-        },
+    }
+    function closeGame(){
+      document.getElementById('modal').classList.remove('open');
+      document.getElementById('mframe').src = '';
+    }
+    function fs(){
+      const el = document.getElementById('mframe');
+      if(el.requestFullscreen) el.requestFullscreen();
+      else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    }
+
+    document.addEventListener('keydown', e => {
+      if(e.key === 'Escape') closeGame();
+      if(e.ctrlKey && e.shiftKey && e.key === 'X'){
+        const pLink = localStorage.getItem(encodeURI('pLink')) || 'https://canvas.instructure.com/';
+        window.location.replace(pLink);
       }
-      if (options[selectedValue]) {
-        setCloak(options[selectedValue].name, options[selectedValue].icon)
+    });
+
+    // cloaker
+    (function(){
+      const savedName = localStorage.getItem('name');
+      const savedIcon = localStorage.getItem('icon');
+      if(savedName) document.getElementById('tab-title').textContent = savedName;
+      if(savedIcon) document.getElementById('tab-favicon').href = savedIcon;
+    })();
+
+    renderCats(); renderGrid();
+
+    // starfield
+    const c = document.getElementById('stars');
+    const ctx = c.getContext('2d');
+    let w, h, stars = [];
+    function resize(){ w = c.width = innerWidth; h = c.height = innerHeight; }
+    function makeStars(){
+      stars = [];
+      const n = Math.min(160, Math.floor(w*h/12000));
+      for(let i=0;i<n;i++) stars.push({x:Math.random()*w, y:Math.random()*h, r:Math.random()*1.4+0.2, a:Math.random()*0.7+0.2, s:Math.random()*0.02+0.004, p:Math.random()*Math.PI*2});
+    }
+    resize(); makeStars();
+    addEventListener('resize', ()=>{resize(); makeStars();});
+    let t = 0;
+    function tick(){
+      ctx.clearRect(0,0,w,h);
+      for(const s of stars){
+        const alpha = s.a * (0.6 + 0.4 * Math.sin(t*s.s + s.p));
+        ctx.fillStyle = `rgba(230, 210, 255, ${alpha})`;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI*2); ctx.fill();
       }
-    })
-    // Key
-    document.addEventListener('DOMContentLoaded', function() {
-      const eventKey = JSON.parse(localStorage.getItem('eventKey')) || ['Ctrl', 'E']
-      const pLink = localStorage.getItem('pLink') || 'https://classroom.google.com/'
-      let pressedKeys = []
-      document.addEventListener('keydown', function(event) {
-        pressedKeys.push(event.key)
-        if (pressedKeys.length > eventKey.length) {
-          pressedKeys.shift()
-        }
-        if (eventKey.every((key, index) => key === pressedKeys[index])) {
-          window.location.href = pLink
-          pressedKeys = []
-        }
-      })
-    })
-    // Background Image
-    document.addEventListener('DOMContentLoaded', function() {
-      var savedBackgroundImage = localStorage.getItem('backgroundImage')
-      if (savedBackgroundImage) {
-        document.body.style.backgroundImage = "url('" + savedBackgroundImage + "')"
-      }
-    })
+      t++; requestAnimationFrame(tick);
+    }
+    tick();
   </script>
-  <!-- DO NOT REMOVE-->
-  <div id="adv"></div>
 </body>
-
 </html>

@@ -1,68 +1,105 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="referrer" content="no-referrer" />
-    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="shortcut icon" id="tab-favicon" href="favicon.png" />
-    <title id="tab-title">Home</title>
-    <link rel="stylesheet" href="/assets/styles/main.css?v=8" />
-    <link rel="stylesheet" href="/assets/styles/themes/default.css?v=5" />
-  </head>
-  <body class="center" onload="splashtext()">
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="fixed-nav-bar"></div>
-    <div id="particles-js">
-      <script rel="preload" src="https://cdn.jsdelivr.net/particles.js/2.0.0/"></script>
-      <div class="main">
-        <h1 class="title"><xn>Zen</xn>tro</h1>
-        <p id="splash"></p>
-        <div class="search-container">
-          <form id="fs" method="POST">
-            <input id="is" class="main-search" placeholder="Search with Google or enter address ð¦" type="text" />
-          </form>
-        </div>
-        <div class="sug">
-          <div class="sugelement" onclick="go('https://google.com/')">Google</div></a>
-          <div class="sugelement" onclick="go('https://youtube.com/')">Youtube</div></a> 
-          <div class="sugelement" onclick="go('https://play.geforcenow.com')">GeForce</div></a> 
-          <div class="sugelement" onclick="go('https://now.gg/play/roblox-corporation/5349/roblox')" class="sugelement">Roblox</div></a>
-          <div class="sugelement" onclick="go('https://www.xbox.com/en-us/play')">XboxCG</div>
-          <div class="sugelement"><a href="https://sites.google.com/g.risd.org/lotus-re-4/use" target="_blank">Lotus</a></div>
-        </div>
-      </div>
-      <div id="fade"></div>
-    </div>
-    <script src="/assets/scripts/h.js?v=16"></script>
-    <script src="assets/scripts/index.js?v=14"></script>
-    <script src="./m/bundle.js?v=5"></script>
-    <script src="./m/config.js?v=5"></script>
-    <script src="https://kit.fontawesome.com/1237c86ba0.js" crossorigin="anonymous"></script>
-    <script src="/assets/scripts/main.js?v=31"></script>
-    <!-- DO NOT REMOVE-->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WKJQ5QHQTJ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || []
-      function gtag() {
-        dataLayer.push(arguments)
-      }
-      gtag('js', new Date())
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="referrer" content="no-referrer" />
+<meta http-equiv="X-Content-Type-Options" content="nosniff" />
+<link rel="shortcut icon" id="tab-favicon" href="favicon.png" />
+<title id="tab-title">zentro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles/zentro-main.css?v=2" />
+<script src="https://kit.fontawesome.com/1237c86ba0.js" crossorigin="anonymous"></script>
+<script src="./m/bundle.js?v=6"></script>
+<script src="./m/config.js?v=6"></script>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+  <nav class="rail">
+    <div class="brand">z</div>
+    <a class="rb active" href="/" data-tip="Home"><i class="fa-solid fa-house"></i></a>
+    <a class="rb" href="/./g" data-tip="Games"><i class="fa-solid fa-gamepad"></i></a>
+    <a class="rb" href="/./ap" data-tip="Apps"><i class="fa-solid fa-table-cells"></i></a>
+    <a class="rb" href="/./t" data-tip="Tabs"><i class="fa-solid fa-window-restore"></i></a>
+    <a class="rb" href="/./emu" data-tip="Emulator"><i class="fa-solid fa-laptop"></i></a>
+    <div class="rspacer"></div>
+    <a class="rb" href="/./s" data-tip="Settings"><i class="fa-solid fa-gear"></i></a>
+  </nav>
 
-      gtag('config', 'G-WKJQ5QHQTJ')
-    </script>
-    <!-- DO NOT REMOVE-->
-    <div id="adv"></div>
-  </body>
+  <main class="page">
+    <div class="wrap">
+      <h1 class="wordmark"><span class="a">zen</span><span class="b">tro</span></h1>
+      <form class="search" id="fs" onsubmit="event.preventDefault();doSearch();">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="is" type="text" placeholder="search the internet" autocomplete="off" spellcheck="false" />
+        <button type="submit" aria-label="go"><i class="fa-solid fa-arrow-right"></i></button>
+      </form>
+      <div class="pills">
+        <a class="pill" href="/./g"><i class="fa-solid fa-gamepad"></i>games</a>
+        <a class="pill" href="/./ap"><i class="fa-solid fa-table-cells"></i>apps</a>
+        <a class="pill" onclick="go('https://open.spotify.com')"><i class="fa-solid fa-music"></i>music</a>
+        <a class="pill" onclick="go('https://drive.google.com')"><i class="fa-solid fa-cloud"></i>cloud</a>
+        <a class="pill" href="/./s"><i class="fa-solid fa-gear"></i>settings</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/assets/scripts/index.js?v=14"></script>
+  <script>
+    // search → proxy
+    function doSearch(){
+      const v = document.getElementById('is').value.trim();
+      if(!v) return;
+      if (typeof go === 'function') return go(v);
+      // fallback
+      const isUrl = /^https?:\/\//i.test(v) || /^[\w-]+\.[\w.-]+/.test(v);
+      window.location.href = isUrl ? (v.startsWith('http')?v:'https://'+v) : ('https://www.google.com/search?q='+encodeURIComponent(v));
+    }
+
+    // tab cloaker (no main.js dependency)
+    (function(){
+      const savedName = localStorage.getItem('name');
+      const savedIcon = localStorage.getItem('icon');
+      if(savedName) document.getElementById('tab-title').textContent = savedName;
+      if(savedIcon) document.getElementById('tab-favicon').href = savedIcon;
+    })();
+
+    // panic key
+    document.addEventListener('keydown', e => {
+      if(e.ctrlKey && e.shiftKey && e.key === 'X'){
+        const pLink = localStorage.getItem(encodeURI('pLink')) || 'https://canvas.instructure.com/';
+        window.location.replace(pLink);
+      }
+    });
+
+    // starfield
+    const c = document.getElementById('stars');
+    const ctx = c.getContext('2d');
+    let w, h, stars = [];
+    function resize(){ w = c.width = innerWidth; h = c.height = innerHeight; }
+    function makeStars(){
+      stars = [];
+      const n = Math.min(160, Math.floor(w*h/12000));
+      for(let i=0;i<n;i++){
+        stars.push({x:Math.random()*w, y:Math.random()*h, r:Math.random()*1.4+0.2, a:Math.random()*0.7+0.2, s:Math.random()*0.02+0.004, p:Math.random()*Math.PI*2});
+      }
+    }
+    resize(); makeStars();
+    addEventListener('resize', ()=>{resize(); makeStars();});
+    let t = 0;
+    function tick(){
+      ctx.clearRect(0,0,w,h);
+      for(const s of stars){
+        const alpha = s.a * (0.6 + 0.4 * Math.sin(t*s.s + s.p));
+        ctx.fillStyle = `rgba(230, 210, 255, ${alpha})`;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI*2); ctx.fill();
+      }
+      t++;
+      requestAnimationFrame(tick);
+    }
+    tick();
+  </script>
+</body>
 </html>

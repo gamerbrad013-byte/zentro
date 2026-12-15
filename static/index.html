@@ -1,105 +1,136 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="referrer" content="no-referrer" />
-<meta http-equiv="X-Content-Type-Options" content="nosniff" />
-<link rel="shortcut icon" id="tab-favicon" href="favicon.png" />
-<title id="tab-title">Zentro</title>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>zentro</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a855f7'/%3E%3Ctext x='16' y='22' font-size='18' font-weight='900' fill='white' text-anchor='middle' font-family='Inter,sans-serif'%3EZ%3C/text%3E%3C/svg%3E"/>
 <script>
-// cloaker: run EARLIEST so title/icon applies before paint
-(function(){
-  try {
-    const n = localStorage.getItem('name');
-    const i = localStorage.getItem('icon');
-    if(n) document.title = n;
-    if(i){
-      const l = document.querySelector('link[rel="shortcut icon"]') || document.querySelector('link[rel="icon"]');
-      if(l) l.href = i;
-    }
-  } catch(e){}
-})();
+/* Early-paint cloaker: runs BEFORE any paint. No face. */
+(function(){try{
+  var n=localStorage.getItem('zentro_tabName');
+  var i=localStorage.getItem('zentro_tabIcon');
+  if(n){document.title=n;}
+  if(i){
+    var l=document.createElement('link');
+    l.rel='icon';l.href=i;
+    document.head&&document.head.appendChild(l);
+  }
+}catch(e){}})();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/styles/zentro-main.css?v=4" />
-<script src="https://kit.fontawesome.com/1237c86ba0.js" crossorigin="anonymous"></script>
-<script src="./m/bundle.js?v=6"></script>
-<script src="./m/config.js?v=6"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/styles/zentro-main.css"/>
 </head>
 <body>
-  <canvas id="stars"></canvas>
-  <nav class="rail">
-    <div class="brand">z</div>
-    <a class="rb active" href="/" data-tip="Home"><i class="fa-solid fa-house"></i></a>
-    <a class="rb" href="/./g" data-tip="Games"><i class="fa-solid fa-gamepad"></i></a>
-    <a class="rb" href="/./ap" data-tip="Apps"><i class="fa-solid fa-table-cells"></i></a>
-    <a class="rb" href="/./t" data-tip="Tabs"><i class="fa-solid fa-window-restore"></i></a>
-    <a class="rb" href="/./emu" data-tip="Emulator"><i class="fa-solid fa-laptop"></i></a>
-    <div class="rspacer"></div>
-    <a class="rb" href="/./s" data-tip="Settings"><i class="fa-solid fa-gear"></i></a>
-  </nav>
+<canvas id="stars"></canvas>
 
-  <main class="page">
-    <div class="wrap">
-      <h1 class="wordmark"><span class="a">zen</span><span class="b">tro</span></h1>
-      <form class="search" id="fs" onsubmit="event.preventDefault();doSearch();">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input id="is" type="text" placeholder="search the internet" autocomplete="off" spellcheck="false" />
-        <button type="submit" aria-label="go"><i class="fa-solid fa-arrow-right"></i></button>
-      </form>
-      <div class="pills">
-        <a class="pill" href="/./g"><i class="fa-solid fa-gamepad"></i>games</a>
-        <a class="pill" href="/./ap"><i class="fa-solid fa-table-cells"></i>apps</a>
-        <a class="pill" onclick="go('https://www.youtube.com')"><i class="fa-brands fa-youtube"></i>youtube</a>
-        <a class="pill" onclick="go('https://open.spotify.com')"><i class="fa-solid fa-music"></i>music</a>
-        <a class="pill" onclick="go('https://drive.google.com')"><i class="fa-solid fa-cloud"></i>cloud</a>
-        <a class="pill" href="/./s"><i class="fa-solid fa-gear"></i>settings</a>
-      </div>
+<nav class="rail">
+  <a href="/" class="brand" title="zentro">Z</a>
+  <a href="/" class="rb active" data-tip="Home"><i>⌂</i></a>
+  <a href="/games.html" class="rb" data-tip="Games"><i>▶</i></a>
+  <div class="rspacer"></div>
+  <a href="/!/settings.html" class="rb" data-tip="Settings"><i>⚙</i></a>
+</nav>
+
+<main class="page">
+  <div class="wrap">
+    <h1 class="wordmark"><span class="a">zen</span><span class="b">tro</span></h1>
+    <form class="search" onsubmit="go(event)">
+      <i>🔍</i>
+      <input id="q" type="text" placeholder="search the internet" autocomplete="off" spellcheck="false" autofocus/>
+      <button type="submit" aria-label="go"><i>→</i></button>
+    </form>
+    <div class="pills">
+      <a class="pill" href="/games.html"><i>▶</i>games</a>
+      <a class="pill" href="javascript:void(0)" onclick="openUV('https://www.youtube.com')"><i>▶</i>youtube</a>
+      <a class="pill" href="javascript:void(0)" onclick="openUV('https://music.youtube.com')"><i>♪</i>music</a>
+      <a class="pill" href="/!/settings.html"><i>⚙</i>settings</a>
     </div>
-  </main>
+  </div>
+</main>
 
-  <script src="/assets/scripts/index.js?v=14"></script>
-  <script>
-    function doSearch(){
-      const v = document.getElementById('is').value.trim();
-      if(!v) return;
-      if (typeof go === 'function') return go(v);
-      const isUrl = /^https?:\/\//i.test(v) || /^[\w-]+\.[\w.-]+/.test(v);
-      window.location.href = isUrl ? (v.startsWith('http')?v:'https://'+v) : ('https://www.google.com/search?q='+encodeURIComponent(v));
-    }
-    document.addEventListener('keydown', e => {
-      if(e.ctrlKey && e.shiftKey && e.key === 'X'){
-        const pLink = localStorage.getItem(encodeURI('pLink')) || 'https://canvas.instructure.com/';
-        window.location.replace(pLink);
-      }
-    });
+<!-- Cosmic UV scripts (unchanged logic) -->
+<script src="/assets/uv/uv.bundle.js"></script>
+<script src="/assets/uv/uv.config.js"></script>
+<script src="/assets/scripts/register-sw.js"></script>
+<script>
+async function reg(){
+  if('serviceWorker' in navigator){
+    try{await navigator.serviceWorker.register(window.__uv$config.sw||'/uv/sw.js',{scope:window.__uv$config.prefix});}catch(e){console.warn(e);}
+  }
+}
+reg();
+function uvEncode(url){
+  if(!/^https?:\/\//i.test(url)){
+    if(/^[\w.-]+\.[a-z]{2,}(\/|$)/i.test(url)) url='https://'+url;
+    else url='https://duckduckgo.com/?q='+encodeURIComponent(url);
+  }
+  return window.__uv$config.prefix+window.__uv$config.encodeUrl(url);
+}
+function openUV(url){
+  const target = uvEncode(url);
+  location.href = target;
+}
+function go(e){
+  if(e) e.preventDefault();
+  const v = document.getElementById('q').value.trim();
+  if(!v) return;
+  openUV(v);
+}
 
-    // starfield
-    const c = document.getElementById('stars');
-    const ctx = c.getContext('2d');
-    let w, h, stars = [];
-    function resize(){ w = c.width = innerWidth; h = c.height = innerHeight; }
-    function makeStars(){
-      stars = [];
-      const n = Math.min(160, Math.floor(w*h/12000));
-      for(let i=0;i<n;i++) stars.push({x:Math.random()*w, y:Math.random()*h, r:Math.random()*1.4+0.2, a:Math.random()*0.7+0.2, s:Math.random()*0.02+0.004, p:Math.random()*Math.PI*2});
+/* Smooth parallax starfield — triple-A. */
+(function(){
+  const c=document.getElementById('stars'); if(!c) return;
+  const ctx=c.getContext('2d');
+  let w=0,h=0,stars=[],dpr=Math.min(window.devicePixelRatio||1,2);
+  function resize(){
+    w=c.width=innerWidth*dpr; h=c.height=innerHeight*dpr;
+    c.style.width=innerWidth+'px'; c.style.height=innerHeight+'px';
+    const n=Math.floor((innerWidth*innerHeight)/5500);
+    stars=[];
+    for(let i=0;i<n;i++){
+      const layer=Math.random();
+      stars.push({
+        x:Math.random()*w, y:Math.random()*h,
+        r:(0.3+Math.random()*1.4)*dpr,
+        vx:(-0.08-Math.random()*0.18)*dpr*(layer+0.5),
+        vy:(0.03+Math.random()*0.09)*dpr*(layer+0.4),
+        tw:Math.random()*Math.PI*2,
+        twSpeed:0.005+Math.random()*0.02,
+        hue:260+Math.random()*40,
+        layer
+      });
     }
-    resize(); makeStars();
-    addEventListener('resize', ()=>{resize(); makeStars();});
-    let t = 0;
-    function tick(){
-      ctx.clearRect(0,0,w,h);
-      for(const s of stars){
-        const alpha = s.a * (0.6 + 0.4 * Math.sin(t*s.s + s.p));
-        ctx.fillStyle = `rgba(230, 210, 255, ${alpha})`;
-        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI*2); ctx.fill();
-      }
-      t++; requestAnimationFrame(tick);
+  }
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    for(const s of stars){
+      s.x+=s.vx; s.y+=s.vy; s.tw+=s.twSpeed;
+      if(s.x<-10) s.x=w+10; if(s.x>w+10) s.x=-10;
+      if(s.y<-10) s.y=h+10; if(s.y>h+10) s.y=-10;
+      const a=0.35+Math.abs(Math.sin(s.tw))*0.55;
+      const glow=s.r*2.2;
+      const g=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,glow);
+      g.addColorStop(0,`hsla(${s.hue},90%,78%,${a})`);
+      g.addColorStop(0.5,`hsla(${s.hue},80%,65%,${a*0.35})`);
+      g.addColorStop(1,'hsla(270,80%,60%,0)');
+      ctx.fillStyle=g;
+      ctx.beginPath(); ctx.arc(s.x,s.y,glow,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle=`hsla(${s.hue},100%,92%,${Math.min(a*1.4,1)})`;
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill();
     }
-    tick();
-  </script>
+    requestAnimationFrame(draw);
+  }
+  addEventListener('resize',resize,{passive:true});
+  resize(); draw();
+})();
+
+/* Panic key */
+addEventListener('keydown',e=>{
+  if(e.ctrlKey&&e.shiftKey&&(e.key==='X'||e.key==='x')){
+    try{const u=localStorage.getItem('zentro_panic')||'https://canvas.instructure.com';location.href=u;}catch(_){}
+  }
+});
+</script>
 </body>
 </html>

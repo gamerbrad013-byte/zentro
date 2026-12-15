@@ -6,7 +6,7 @@ var nav = document.querySelector('.fixed-nav-bar')
 if (nav) {
   var html = `
     <div class="fixed-nav-bar-container">
-      <a class="icon" href="/./">Cosmic</a>
+      <a class="icon" href="/./">Zentro</a>
     </div>
     <div class="fixed-nav-bar-right">
       <a class="navbar-link" href="/./g"><i class="fa-solid fa-gamepad navbar-icon"></i><xn>Ga</xn><xn>mes</xn></a>
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', function (event) {
     Wikipedia: { name: 'Wikipedia', icon: '/assets/media/favicon/wikipedia.png' },
     Britannica: { name: 'Encyclopedia Britannica | Britannica', icon: '/assets/media/favicon/britannica.png' },
     Ducksters: { name: 'Ducksters', icon: '/assets/media/favicon/ducksters.png' },
-    Minga: { name: 'Minga – Creating Amazing Schools', icon: '/assets/media/favicon/minga.png' },
+    Minga: { name: 'Minga â Creating Amazing Schools', icon: '/assets/media/favicon/minga.png' },
     'i-Ready Learning Games': { name: 'Learning Games, i-Ready', icon: '/assets/media/favicon/i-ready.ico' },
     'NoRedInk Home': { name: 'Student Home | NoRedInk', icon: '/assets/media/favicon/noredink.webp' },
     'Newsela Binder': { name: 'Newsela | Binder', icon: '/assets/media/favicon/newsela.png' },

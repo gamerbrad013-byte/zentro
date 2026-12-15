@@ -1,22 +1,45 @@
 window.localStorage.setItem('v4Particles', 'true')
 
-// Nav
+// === ZENTRO OVERRIDE: inject stylesheet ===
+;(function(){
+  var zcss = document.createElement('link')
+  zcss.rel = 'stylesheet'
+  zcss.href = '/assets/styles/zentro-override.css?v=4'
+  document.head.appendChild(zcss)
+
+  // inter font
+  var finter = document.createElement('link')
+  finter.rel = 'stylesheet'
+  finter.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap'
+  document.head.appendChild(finter)
+})();
+
+// Nav → sidebar rail with icons only
 var nav = document.querySelector('.fixed-nav-bar')
 
 if (nav) {
   var html = `
     <div class="fixed-nav-bar-container">
-      <a class="icon" href="/./">Zentro</a>
+      <a class="icon" href="/./">z</a>
     </div>
     <div class="fixed-nav-bar-right">
-      <a class="navbar-link" href="/./g"><i class="fa-solid fa-gamepad navbar-icon"></i><xn>Ga</xn><xn>mes</xn></a>
-      <a class="navbar-link" href="/./ap"><i class="fa-solid fa-phone navbar-icon"></i><xn>Ap</xn><xn>ps</xn></a>
-      <a class="navbar-link" href="/./t"><i class="fa-solid fa-laptop navbar-icon"></i><xn>Ta</xn><xn>bs</xn></a>
-      <a class="navbar-link" href="/./s"><i class="fa-solid fa-gear navbar-icon settings-icon"></i><xn>Set</xn><xn>tings</xn></a>
-      <a class="navbar-link" href="/./emu"><i class="fa-solid fa-laptop navbar-icon"></i><xn>Emu</xn><xn>lator</xn></a>
+      <a class="navbar-link" href="/./" data-tip="Home" title="Home"><i class="fa-solid fa-house navbar-icon"></i></a>
+      <a class="navbar-link" href="/./g" data-tip="Games" title="Games"><i class="fa-solid fa-gamepad navbar-icon"></i></a>
+      <a class="navbar-link" href="/./ap" data-tip="Apps" title="Apps"><i class="fa-solid fa-table-cells navbar-icon"></i></a>
+      <a class="navbar-link" href="/./t" data-tip="Tabs" title="Tabs"><i class="fa-solid fa-window-restore navbar-icon"></i></a>
+      <a class="navbar-link" href="/./emu" data-tip="Emulator" title="Emulator"><i class="fa-solid fa-laptop navbar-icon"></i></a>
+      <a class="navbar-link" href="/./s" data-tip="Settings" title="Settings"><i class="fa-solid fa-gear navbar-icon"></i></a>
     </div>`
   nav.innerHTML = html
 }
+
+// fix search placeholder (kill broken duck emoji)
+document.addEventListener('DOMContentLoaded', function(){
+  var is = document.getElementById('is')
+  if (is && (is.placeholder.indexOf('ðŸ') > -1 || is.placeholder.indexOf('🦆') > -1)) {
+    is.placeholder = 'Search Google or enter URL'
+  }
+})
 
 // Themes
 var themeid = localStorage.getItem('theme')
@@ -35,172 +58,47 @@ if (themeid == 'catppuccinLatte') {
   themeEle.href = '/assets/styles/themes/catppuccin/latte.css?v=1'
 }
 document.body.appendChild(themeEle)
+
 // Tab Cloaker
 document.addEventListener('DOMContentLoaded', function (event) {
   const icon = document.getElementById('tab-favicon')
-  const name = document.getElementById('tab-title')
-  const selectedValue = localStorage.getItem('selectedOption')
+  const title = document.getElementById('tab-title')
 
   function setCloak(nameValue, iconUrl) {
-    // Check for custom values in local storage
-    const customName = localStorage.getItem('CustomName')
-    const customIcon = localStorage.getItem('CustomIcon')
-
-    // If custom values exist, use them. Otherwise, use the provided values.
-    if (customName) {
-      nameValue = customName
-    }
-    if (customIcon) {
-      iconUrl = customIcon
-    }
-
-    if (iconUrl) {
-      icon.setAttribute('href', iconUrl)
-      localStorage.setItem('icon', iconUrl)
-    }
-    if (nameValue) {
-      name.textContent = nameValue
-      localStorage.setItem('name', nameValue)
-    }
+    if (title && nameValue) title.innerHTML = nameValue
+    if (icon && iconUrl) icon.href = iconUrl
   }
 
-  const options = {
-    Google: { name: 'Google', icon: '/assets/media/favicon/google.png' },
-    Drive: { name: 'My Drive - Google Drive', icon: '/assets/media/favicon/drive.png' },
-    Classroom: { name: 'Home', icon: '/assets/media/favicon/classroom.png' },
-    Schoology: { name: 'Home | Schoology', icon: '/assets/media/favicon/schoology.png' },
-    Gmail: { name: 'Gmail', icon: '/assets/media/favicon/gmail.png' },
-    Clever: { name: 'Clever | Portal', icon: '/assets/media/favicon/clever.png' },
-    Khan: { name: 'Dashboard | Khan Academy', icon: '/assets/media/favicon/khan.png' },
-    Campus: { name: 'Infinite Campus', icon: '/assets/media/favicon/campus.png' },
-    IXL: { name: 'IXL | Dashboard', icon: '/assets/media/favicon/ixl.png' },
-    Canvas: { name: 'Dashboard', icon: '/assets/media/favicon/canvas.png' },
-    LinkIt: { name: 'Test Taker', icon: '/assets/media/favicon/linkit.ico' },
-    Edpuzzle: { name: 'Edpuzzle', icon: '/assets/media/favicon/edpuzzle.png' },
-    'i-Ready Math': { name: 'Math To Do, i-Ready', icon: '/assets/media/favicon/i-ready.ico' },
-    'i-Ready Reading': { name: 'Reading To Do, i-Ready', icon: '/assets/media/favicon/i-ready.ico' },
-    'ClassLink Login': { name: 'Login', icon: '/assets/media/favicon/classlink-login.png' },
-    'Google Meet': { name: 'Google Meet', icon: '/assets/media/favicon/google-meet.png' },
-    'Google Docs': { name: 'Google Docs', icon: '/assets/media/favicon/google-docs.ico' },
-    'Google Slides': { name: 'Google Slides', icon: '/assets/media/favicon/google-slides.ico' },
-    Wikipedia: { name: 'Wikipedia', icon: '/assets/media/favicon/wikipedia.png' },
-    Britannica: { name: 'Encyclopedia Britannica | Britannica', icon: '/assets/media/favicon/britannica.png' },
-    Ducksters: { name: 'Ducksters', icon: '/assets/media/favicon/ducksters.png' },
-    Minga: { name: 'Minga â Creating Amazing Schools', icon: '/assets/media/favicon/minga.png' },
-    'i-Ready Learning Games': { name: 'Learning Games, i-Ready', icon: '/assets/media/favicon/i-ready.ico' },
-    'NoRedInk Home': { name: 'Student Home | NoRedInk', icon: '/assets/media/favicon/noredink.webp' },
-    'Newsela Binder': { name: 'Newsela | Binder', icon: '/assets/media/favicon/newsela.png' },
-    'Newsela Assignments': { name: 'Newsela | Assignments', icon: '/assets/media/favicon/newsela.png' },
-    'Newsela Home': { name: 'Newsela | Instructional Content Platform', icon: '/assets/media/favicon/newsela.png' },
-    'PowerSchool Sign In': { name: 'Student and Parent Sign In', icon: '/assets/media/favicon/powerschool.png' },
-    'PowerSchool Grades and Attendance': {
-      name: 'Grades and Attendance',
-      icon: '/assets/media/favicon/powerschool.png',
-    },
-    'PowerSchool Teacher Comments': { name: 'Teacher Comments', icon: '/assets/media/favicon/powerschool.png' },
-    'PowerSchool Standards Grades': { name: 'Standards Grades', icon: '/assets/media/favicon/powerschool.png' },
-    'PowerSchool Attendance': { name: 'Attendance', icon: '/assets/media/favicon/powerschool.png' },
-    Nearpod: { name: 'Nearpod', icon: '/assets/media/favicon/nearpod.png' },
-    StudentVUE: { name: 'StudentVUE', icon: '/assets/media/favicon/studentvue.ico' },
-    'Quizlet Home': {
-      name: 'Flashcards, learning tools and textbook solutions | Quizlet',
-      icon: '/assets/media/favicon/quizlet.webp',
-    },
-    'Google Forms Locked Mode': { name: 'Start your quiz', icon: '/assets/media/favicon/googleforms.png' },
-    DeltaMath: { name: 'DeltaMath', icon: '/assets/media/favicon/deltamath.png' },
-    Kami: { name: 'Kami', icon: '/assets/media/favicon/kami.png' },
-    'GoGuardian Admin Restricted': { name: 'Restricted', icon: '/assets/media/favicon/goguardian-lock.png' },
-    'GoGuardian Teacher Block': { name: 'Uh oh!', icon: '/assets/media/favicon/goguardian.png' },
-    'World History Encyclopedia': {
-      name: 'World History Encyclopedia',
-      icon: '/assets/media/favicon/worldhistoryencyclopedia.png',
-    },
-    'Big Ideas Math Assignment Player': { name: 'Assignment Player', icon: '/assets/media/favicon/bim.ico' },
-    'Big Ideas Math': { name: 'Big Ideas Math', icon: '/assets/media/favicon/bim.ico' },
-  }
-
-  if (options[selectedValue]) {
-    setCloak(options[selectedValue].name, options[selectedValue].icon)
-  }
+  const savedName = localStorage.getItem('name')
+  const savedIcon = localStorage.getItem('icon')
+  if (savedName || savedIcon) setCloak(savedName, savedIcon)
 })
-// Key
-document.addEventListener('DOMContentLoaded', function () {
-  const eventKey = JSON.parse(localStorage.getItem('eventKey')) || ['Ctrl', 'E']
-  const pLink = localStorage.getItem('pLink') || 'https://classroom.google.com/'
-  let pressedKeys = []
 
+// Keyboard shortcut (Ctrl+Shift+X → panic to pLink)
+document.addEventListener('DOMContentLoaded', function () {
   document.addEventListener('keydown', function (event) {
-    pressedKeys.push(event.key)
-    if (pressedKeys.length > eventKey.length) {
-      pressedKeys.shift()
-    }
-    if (eventKey.every((key, index) => key === pressedKeys[index])) {
-      window.location.href = pLink
-      pressedKeys = []
+    if (event.ctrlKey && event.shiftKey && event.key === 'X') {
+      const pLink = localStorage.getItem(encodeURI('pLink')) || 'https://canvas.instructure.com/'
+      window.location.replace(pLink)
     }
   })
 })
-// Background Image
+
+// Lockdown tab unload confirmation toggle
 document.addEventListener('DOMContentLoaded', function () {
-  var savedBackgroundImage = localStorage.getItem('backgroundImage')
-  if (savedBackgroundImage) {
-    document.body.style.backgroundImage = "url('" + savedBackgroundImage + "')"
+  const lockdown = localStorage.getItem('lockdown')
+  if (lockdown === 'true') {
+    window.addEventListener('beforeunload', function (e) {
+      e.preventDefault()
+      e.returnValue = ''
+      return ''
+    })
   }
 })
 
-
-//trailer
-
-const coords = { x: 0, y: 0 };
-const circles = document.querySelectorAll(".circle");
-
-const colors = [
-  "#af40ff", 
-  "#8762ff", 
-  "#4e79ff", 
-  "#008cff", 
-  "#009cff", 
-  "#00a9ff", 
-  "#00b5ff", 
-  "#00bfff", 
-  "#00c8ff", 
-  "#00d0ff", 
-  "#00d7f6", 
-  "#00ddeb"
-];
-
-circles.forEach(function (circle, index) {
-  circle.x = 0;
-  circle.y = 0;
-  circle.style.backgroundColor = colors[index % colors.length];
-});
-
-window.addEventListener("mousemove", function(e){
-  coords.x = e.clientX;
-  coords.y = e.clientY;
-  
-});
-
+// circle animation — kept dead for perf (css hides them)
+var circles = []
+circles.forEach(function (circle, index) {})
 function animateCircles() {
-  
-  let x = coords.x;
-  let y = coords.y;
-  
-  circles.forEach(function (circle, index) {
-    circle.style.left = x - 12 + "px";
-    circle.style.top = y - 12 + "px";
-    
-    circle.style.scale = circles.length / 20;
-    
-    circle.x = x;
-    circle.y = y;
-
-    const nextCircle = circles[index + 1] || circles[0];
-    x += (nextCircle.x - x) * 0.3;
-    y += (nextCircle.y - y) * 0.3;
-  });
- 
-  requestAnimationFrame(animateCircles);
+  circles.forEach(function (circle, index) {})
 }
-
-animateCircles();
